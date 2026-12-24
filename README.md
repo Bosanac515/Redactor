@@ -31,10 +31,10 @@ Swaps names, IPs and passwords for placeholders, then puts the real ones back in
 
 <table align="center">
   <tr>
-    <td align="center" width="25%"><h3>747 of 747</h3>planted secrets hidden<br><sub>8 made-up clients, all in this repo</sub></td>
-    <td align="center" width="25%"><h3>2.4 s</h3>to check 5 files<br><sub>2 of them pictures, on 2 processor cores</sub></td>
-    <td align="center" width="25%"><h3>0</h3>uploads, accounts or telemetry<br><sub>works offline</sub></td>
-    <td align="center" width="25%"><h3>1 file</h3>to download<br><sub>no installer, no admin rights</sub></td>
+    <td align="center" valign="top" width="25%"><h3>747 of 747</h3>planted secrets hidden<br><sub>8 made-up clients, all in this repo</sub></td>
+    <td align="center" valign="top" width="25%"><h3>2.4 s</h3>to check 5 files<br><sub>2 of them pictures, on 2 processor cores</sub></td>
+    <td align="center" valign="top" width="25%"><h3>0</h3>uploads, accounts or telemetry<br><sub>works offline</sub></td>
+    <td align="center" valign="top" width="25%"><h3>1 file</h3>to download<br><sub>no installer, no admin rights</sub></td>
   </tr>
 </table>
 
@@ -42,11 +42,11 @@ Swaps names, IPs and passwords for placeholders, then puts the real ones back in
 
 ## What it does
 
-```
-Your report:     Password reuse on hrg-dc01 (10.20.4.11), found with j.alvarez / Winter2026!
-What AI sees:    Password reuse on [K7M_HOST_1] ([K7M_IP_PRIV_1_NET1]), found with [K7M_USER_1] / [K7M_PASSWORD_1]
-What you get:    the AI's answer, with hrg-dc01 and the rest back in place
-```
+| | |
+| --- | --- |
+| **You have** | Password reuse on `hrg-dc01` (`10.20.4.11`), found with `j.alvarez` / `Winter2026!` |
+| **The AI sees** | Password reuse on `[K7M_HOST_1]` (`[K7M_IP_PRIV_1_NET1]`), found with `[K7M_USER_1]` / `[K7M_PASSWORD_1]` |
+| **You get back** | Its answer, with `hrg-dc01` and the rest in place again |
 
 - **The AI can still reason about it.** The same host is the same placeholder in every file, and IPs in one subnet share a number. It just never learns whose network it is.
 - **It finds more than names.** People, companies, addresses, phones, emails, IPs, hosts, domains, users, shares, passwords, API keys, tokens, hashes, IDs and dates.

@@ -98,7 +98,7 @@ dialog input[type=range] { padding:0; accent-color:var(--accent); }
 #stage button.label { background:var(--cover); }
 #stage button.black { background:#000; }
 #stage button.label, #stage button.black { box-shadow:0 0 0 1px #fff9, 0 0 0 2px #0009; }
-#stage button.blur { backdrop-filter:blur(6px); background:#8883; }
+#stage button.blur { background:repeating-conic-gradient(#8a8a8a 0 25%, #5e5e5e 0 50%) 0 0/8px 8px; }  /* solid: a real blur can be read on a shared screen */
 #stage button.label:hover, #stage button.black:hover, #stage button.blur:hover { box-shadow:0 0 0 2px var(--accent); }
 #stage button.pop { animation:pop .35s both; }
 #stage button.now { box-shadow:0 0 0 2px var(--accent); }
