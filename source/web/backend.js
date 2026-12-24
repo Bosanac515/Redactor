@@ -28,7 +28,11 @@ globalThis.webBackend = (() => {
     const total = ASSETS.reduce((sum, a) => sum + a[1], 0);
     let done = 0;
     const got = n => { done += n; note(`Getting ready: ${Math.round(100 * done / total)}% of ${Math.round(total / 1e6)} MB. You can already add files.`); };
-    const files = Object.fromEntries(await Promise.all(ASSETS.map(async a => [a[0], await get(a, got)])));
+    const load = demo => ASSETS.filter(a => a[0].startsWith("demo_") === demo).map(async a => [a[0], await get(a, got)]);
+    // made-up files for the sample button. They come along now, because nothing can be loaded later.
+    globalThis.webDemo = Promise.all(load(true)).then(all => all.map(([name, data]) => new File([data], name.slice(5).replaceAll("_", " ")))).catch(() => null);
+    const files = Object.fromEntries(await Promise.all(load(false)));
+    await globalThis.webDemo;
     // From here on the browser itself refuses every connection this page or its worker tries to make.
     const lock = document.createElement("meta");
     lock.httpEquiv = "Content-Security-Policy";

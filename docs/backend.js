@@ -1,5 +1,5 @@
 // The website's connection to the engine. Loads everything, checks it, cuts the page off from the network, then starts a worker.
-const ASSETS = [["worker.js", 286596, "a607abf60a72405abf85001ba7b66a54153da273a234c35e3ba809c837adcf72"], ["pyodide.asm.wasm", 3533632, "3a3c87d17d9ef1355bd7f84ddfc9348b0dbb4d33acc3ff01079992482561234f"], ["python_stdlib.zip", 2503616, "edcbf6aa9c73f12f2dfc897954a02758555e27ef8dc5a13f3108fcfa0d30a623"], ["pyodide-lock.json", 124, "ec4b8b54ebdb6e9a2b52d6fb124bfc1622f4b42257281784003c401f23dd656a"], ["ort.wasm", 3798999, "c7c5cae3d83ad05f86531e09c1d63902468c6c2d1896fc99c9583313a6e64bad"], ["app.zip", 17477300, "ede5bba037247da063e363087b458cdd90dd49c7e205fdef17643f1c1c47abdc"], ["find.onnx", 3602567, "2c7610571220d5d852bb317e43178c5acf5259e78f2e5117b49bfa96b3622349"], ["read.onnx", 9301697, "6fdc5500699d1aee86021e0595a6f7ace16f4e0aba3791ca65c66a1d2f986c9b"]];  // [name, size, sha256] of each file, filled in by build.py
+const ASSETS = [["worker.js", 286596, "a607abf60a72405abf85001ba7b66a54153da273a234c35e3ba809c837adcf72"], ["pyodide.asm.wasm", 3533632, "3a3c87d17d9ef1355bd7f84ddfc9348b0dbb4d33acc3ff01079992482561234f"], ["python_stdlib.zip", 2503616, "edcbf6aa9c73f12f2dfc897954a02758555e27ef8dc5a13f3108fcfa0d30a623"], ["pyodide-lock.json", 124, "ec4b8b54ebdb6e9a2b52d6fb124bfc1622f4b42257281784003c401f23dd656a"], ["ort.wasm", 3798999, "c7c5cae3d83ad05f86531e09c1d63902468c6c2d1896fc99c9583313a6e64bad"], ["app.zip", 17477275, "741189aa8fcf459bef72f0ca0948d1ef02335d34db30ce51187795a8a82a2cef"], ["find.onnx", 3602567, "2c7610571220d5d852bb317e43178c5acf5259e78f2e5117b49bfa96b3622349"], ["read.onnx", 9301697, "6fdc5500699d1aee86021e0595a6f7ace16f4e0aba3791ca65c66a1d2f986c9b"], ["demo_report.txt", 528, "808c6d15c4498813741866d44087508a1ee9a65121500b4a99fda5c9c96fa437"], ["demo_scan_output.txt", 441, "dad40566657955a2353aa101a5282847724b6bf8f10a4aca93be15924480bfa0"], ["demo_screenshot.png", 38620, "6f92456c2e0ed7a1964db8398b2f4a7051b82a1e2639bdf262a8e0a9abbd104e"], ["demo_Word_report.docx", 73082, "3491c279dda434b8df1c4546551e6009b6586dd5c1bdb7d4a70544e294a3f584"]];  // [name, size, sha256] of each file, filled in by build.py
 globalThis.webBackend = (() => {
   // over plain http the browser withholds what is needed to check the files, and anyone on the way could change them
   if (!isSecureContext) { location.replace(location.href.replace(/^http:/, "https:")); document.documentElement.remove(); throw new Error("Moving to https."); }
@@ -28,7 +28,11 @@ globalThis.webBackend = (() => {
     const total = ASSETS.reduce((sum, a) => sum + a[1], 0);
     let done = 0;
     const got = n => { done += n; note(`Getting ready: ${Math.round(100 * done / total)}% of ${Math.round(total / 1e6)} MB. You can already add files.`); };
-    const files = Object.fromEntries(await Promise.all(ASSETS.map(async a => [a[0], await get(a, got)])));
+    const load = demo => ASSETS.filter(a => a[0].startsWith("demo_") === demo).map(async a => [a[0], await get(a, got)]);
+    // made-up files for the sample button. They come along now, because nothing can be loaded later.
+    globalThis.webDemo = Promise.all(load(true)).then(all => all.map(([name, data]) => new File([data], name.slice(5).replaceAll("_", " ")))).catch(() => null);
+    const files = Object.fromEntries(await Promise.all(load(false)));
+    await globalThis.webDemo;
     // From here on the browser itself refuses every connection this page or its worker tries to make.
     const lock = document.createElement("meta");
     lock.httpEquiv = "Content-Security-Policy";

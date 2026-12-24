@@ -95,7 +95,7 @@
         <button class="drop" id="choose"><b>Drop files or a whole folder here</b><br>or click to choose. Ctrl+V pastes a screenshot.</button>
         <input id="file" type="file" multiple hidden accept=".docx,.pdf,.txt,.md,.log,.csv,.json,.xml,.html,.htm,.nmap,.gnmap,.nessus,.yml,.yaml,.ini,.conf,.png,.jpg,.jpeg,.bmp,.webp,.gif,.tif,.tiff">
         <input id="folder" type="file" webkitdirectory hidden>
-        <div class="row"><button id="choosefolder">Choose a folder</button></div>
+        <div class="row"><button id="choosefolder">Choose a folder</button><button id="sample">Try it with made-up files</button></div>
         <fieldset id="mode"><legend>What should happen to what it finds?</legend>
           <label class="tick"><input type="radio" name="mode" value="ask" checked> Ask me about the guesses</label>
           <label class="tick"><input type="radio" name="mode" value="hide"> Hide everything, don't ask</label>
@@ -103,7 +103,7 @@
           <label class="tick"><input type="radio" name="mode" value="hand"> Don't check, I'll redact by hand</label></fieldset>
         <label class="top" for="input">Or paste text or a screenshot</label>
         <textarea id="input" spellcheck="false" autocomplete="off" placeholder="Report, tool output or notes. Ctrl+V also takes screenshots."></textarea>
-        <div class="row"><button class="primary" id="scan">Check this text</button><button id="sample">Try it with made-up data</button></div>
+        <div class="row"><button class="primary" id="scan">Check this text</button></div>
       </div>
     </div>
   </section>
@@ -205,7 +205,7 @@
   <div id="files"></div>
 </aside>
 
-<script src="backend.js" integrity="sha256-BUOQV1rNXNjblYSjVds5W1b/pbVh+FoUeDEFtEw/eo8="></script>
-<script src="app.js" integrity="sha256-m2+hvT22LP2tfoyxjfM8124oUrV+oC2HUMb8VvHQZz0="></script>
+<script src="backend.js" integrity="sha256-jFes3Di5BI8mFVg3ei805Lm24ELmfFfCO2AjkEQ0Xb0="></script>
+<script src="app.js" integrity="sha256-byY9m5CHIv74PekDgGj1qeX621TUxQ7q3HbUq2/4mC8="></script>
 </body>
 </html>

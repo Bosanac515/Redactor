@@ -234,9 +234,9 @@ $("scan").onclick = () => {
   $("input").value = "";
   take([new File([text], `Pasted text ${++pasted}.txt`, { type: "text/plain" })]);
 };
-$("sample").onclick = () => {  // made up, so anyone can try the whole round trip
+$("sample").onclick = async () => {  // made up, so anyone can try the whole round trip
   if (!$("client").value) $("client").value = "Bluepeak Logistics";
-  take([new File([`Bluepeak Logistics internal test notes
+  take(await globalThis.webDemo || [new File([`Bluepeak Logistics internal test notes
 
 Tester logged in to BPL-DC01.corp.bluepeaklogistics.com (10.40.1.10) as BLUEPEAK\\dana.whitfield.
 Password: Harvest2026!

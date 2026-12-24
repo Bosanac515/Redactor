@@ -13,6 +13,7 @@ from pathlib import Path
 
 WEB = Path(__file__).parent
 APP, MODULES = WEB.parent, WEB / "node_modules"
+DEMO = {"report.txt": "1_report.txt", "scan output.txt": "2_scan_output.txt", "screenshot.png": "5_screenshot.png", "Word report.docx": "6_report.docx"}  # made up
 SITE = APP.parent / "docs" if (APP.parent / "docs").exists() else WEB / "site"
 WHEELS = ["numpy==2.6.0rc1", "pypdfium2==5.16.0", "phonenumbers==9.0.46"]
 SKIP = re.compile(r"(^|/)(tests?|testing|f2py|random|fft|polynomial|_examples|typing|pypdfium2_cli|geodata|tzdata|carrierdata)/|"
@@ -22,13 +23,14 @@ SKIP = re.compile(r"(^|/)(tests?|testing|f2py|random|fft|polynomial|_examples|ty
 def bundle(licences):
     """Everything Python needs in one zip. Adds the wheels' licence texts to licences."""
     out = io.BytesIO()
-    with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z, tempfile.TemporaryDirectory() as folder:
+    with zipfile.ZipFile(out, "w") as z, tempfile.TemporaryDirectory() as folder:
+        put = lambda name, data: z.writestr(zipfile.ZipInfo(name), data, zipfile.ZIP_DEFLATED, 9)  # no dates, so the same files make the same zip
         for name in ("core.py", "engine.py", "files.py", "names.py", "ocr.py", "screens.py", "words.txt"):
-            z.write(APP / name, name)
+            put(name, (APP / name).read_bytes())
         for name in ("host.py", "bridge.py"):
-            z.write(WEB / name, name)
+            put(name, (WEB / name).read_bytes())
         for name in ("names.npz", "letters.json", "glyphs.npz", "suffixes.txt"):
-            z.write(APP / "models" / name, "models/" + name)
+            put("models/" + name, (APP / "models" / name).read_bytes())
         subprocess.run([sys.executable, "-m", "pip", "download", "-q", "--no-deps", "-d", folder, "--platform", "pyemscripten_2026_0_wasm32", "--platform", "any",
                         "--python-version", "3.14", "--implementation", "cp", "--abi", "cp314", "--abi", "none", "--only-binary=:all:", *WHEELS], check=True)
         for wheel in sorted(Path(folder).glob("*.whl")):
@@ -37,7 +39,7 @@ def bundle(licences):
                              if ".dist-info/licenses/" in name and not name.endswith("/")]
                 for name in w.namelist():
                     if not SKIP.search(name) and not name.endswith("/"):
-                        z.writestr("lib/" + name, w.read(name))
+                        put("lib/" + name, w.read(name))
     return out.getvalue()
 
 
@@ -59,6 +61,8 @@ def main():
              "python_stdlib.zip": (MODULES / "pyodide/python_stdlib.zip").read_bytes(), "pyodide-lock.json": json.dumps(lock).encode(),
              "ort.wasm": (MODULES / "onnxruntime-web/dist/ort-wasm-simd-threaded.wasm").read_bytes(), "app.zip": bundle(licences),
              "find.onnx": (APP / "models/find.onnx").read_bytes(), "read.onnx": (APP / "models/read.onnx").read_bytes()}
+    samples = next(p for p in (APP / "samples", APP.parent / "samples") if p.exists())
+    parts |= {"demo_" + name.replace(" ", "_"): (samples / file).read_bytes() for name, file in DEMO.items()}
     (SITE / "worker.js").unlink()
     assets = []
     for name, data in parts.items():
