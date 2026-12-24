@@ -65,6 +65,7 @@ dialog { width:min(440px, 92vw); border:1px solid var(--line); border-radius:12p
 dialog::backdrop { background:#0007; }
 dialog input[type=range] { padding:0; accent-color:var(--accent); }
 #notice { margin:0 0 14px; padding:10px 14px; border-radius:10px; background:var(--look); }
+#intro a { color:inherit; }
 #notice.bad { background:var(--badbg); color:var(--bad); }
 #queue { padding:14px 14px 10px; border-bottom:1px solid var(--line); }
 #queue h2 { margin-bottom:4px; }

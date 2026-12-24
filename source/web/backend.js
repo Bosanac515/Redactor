@@ -1,6 +1,8 @@
 // The website's connection to the engine. Loads everything, checks it, cuts the page off from the network, then starts a worker.
 const ASSETS = "__ASSETS__";  // [name, size, sha256] of each file, filled in by build.py
 globalThis.webBackend = (() => {
+  // over plain http the browser withholds what is needed to check the files, and anyone on the way could change them
+  if (!isSecureContext) { location.replace(location.href.replace(/^http:/, "https:")); document.documentElement.remove(); throw new Error("Moving to https."); }
   if (window.top !== window.self) { document.documentElement.remove(); throw new Error("Not inside another page."); }
   if (window.opener) window.opener = null;
   const jobs = new Map();

@@ -78,6 +78,10 @@ def main():
     page = page.replace(script.group(0), f'<script src="backend.js" integrity="{sums["backend.js"]}"></script>\n<script src="app.js" integrity="{sums["app.js"]}"></script>')
     page = page.replace(style.group(0), f'<meta http-equiv="Content-Security-Policy" content="{policy}">\n<meta name="referrer" content="no-referrer">\n'
                                         f'<link rel="icon" href="icon.png">\n<link rel="stylesheet" href="style.css" integrity="{sums["style.css"]}">')
+    steps = "for the real names</li></ol>"
+    assert page.count(steps) == 1
+    page = page.replace(steps, steps + '\n    <p><a href="https://github.com/Bosanac515/redactor/releases/latest" target="_blank" rel="noopener noreferrer">Get the Windows app</a>: '
+                                       'about twice as fast, and it can save clients.</p>')
     (SITE / "index.html").write_text(page, encoding="utf-8")
     shutil.copy(WEB / "icon.png", SITE / "icon.png")
     (SITE / ".nojekyll").write_text("")
