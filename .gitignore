@@ -1,0 +1,11 @@
+# the exe goes in Releases; the rest is private or rebuilt
+*.exe
+*.vault
+.venv/
+__pycache__/
+node_modules/
+source/web/site/
+payload.zip
+test-rounds/
+mock-ai-response*
+Fix_these*

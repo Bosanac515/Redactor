@@ -1,0 +1,2 @@
+# keep every byte: the website checks its files against fingerprints
+* -text
