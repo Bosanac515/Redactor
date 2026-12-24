@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<nmaprun scanner="nmap" args="nmap -sV -oX out.xml 10.21.4.0/24" version="7.95">
+<host><status state="up"/><address addr="10.21.4.12" addrtype="ipv4"/><address addr="3C:52:82:4B:91:0E" addrtype="mac" vendor="Hewlett Packard"/>
+<hostnames><hostname name="cwfc-ehr01.cedarwick.local" type="PTR"/></hostnames>
+<ports><port protocol="tcp" portid="1433"><state state="open"/><service name="ms-sql-s" product="Microsoft SQL Server 2019" extrainfo="15.00.2000"/>
+<script id="ms-sql-ntlm-info" output="Target_Name: CEDARWICK&#xa;NetBIOS_Computer_Name: CWFC-EHR01&#xa;DNS_Tree_Name: cedarwick.local"/></port></ports></host>
+<host><status state="up"/><address addr="10.21.4.31" addrtype="ipv4"/><hostnames><hostname name="xray-viewer.cedarwick.local" type="PTR"/></hostnames>
+<ports><port protocol="tcp" portid="443"><script id="ssl-cert" output="Subject: commonName=xray-viewer.cedarwick.local/organizationName=Cedarwick Family Clinic/stateOrProvinceName=Iowa/countryName=US"/></port></ports></host>
+</nmaprun>

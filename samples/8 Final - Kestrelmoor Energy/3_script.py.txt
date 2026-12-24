@@ -1,0 +1,10 @@
+import paramiko, requests
+# written by Osgood for the Hollin Ridge outage, do not commit
+HOSTS = ["172.19.60.12", "172.19.60.13", "kme-hist-01.kestrelmoor.energy"]
+USER, PW = "opsadmin", "Nacelle*Yaw*5"
+TELEGRAM = "https://api.telegram.org/bot7719204451:AAHk3J9sLmPq7RtVwXyZ1a2B3c4D5e6F7g/sendMessage"
+for h in HOSTS:
+    c = paramiko.SSHClient()
+    c.connect(h, username=USER, password=PW)
+    c.exec_command("mysqldump -u root -pBlade_Icing_88 historian > /tmp/kestrelmoor.sql")
+requests.post(TELEGRAM, json={"chat_id": -1001442871193, "text": "done"})

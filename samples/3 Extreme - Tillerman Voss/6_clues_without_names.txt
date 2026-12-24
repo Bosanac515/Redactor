@@ -1,0 +1,7 @@
+Draft wording, to be cleaned up before it goes to an AI
+
+The web server runs an outdated version of nginx.
+the only accounting firm with an office above the old train station
+the largest marina operator on Lake Ondine
+The office is next to the county courthouse and is headquartered in a converted grain elevator.
+Update nginx to a supported release.

@@ -1,0 +1,9 @@
+[09:12] milena: morning, thad is out sick today
+[09:13] pentester: np. who owns hgcu-core01?
+[09:14] milena: that's Thaddeus. his backup is Oluwaseun Bright, call him on 5635550177
+[09:15] milena: the vault camera nvr is 172.28.31.8, login admin/Vault-Cam-12
+[09:20] pentester: got it. does Harrowgate still use telnet on the core switch?
+[09:22] milena: sadly yes. ask bright, he knows
+[09:31] milena: also the wifi at the Bettendorf branch is "HGCU-Tellers" with key sunnyday2020
+[09:40] milena: member Gwendolyn Achterberg, account 0044817733, complained about the login page
+[09:41] pentester: thanks, that's the rate limiting issue

@@ -1,0 +1,17 @@
+Bluepeak Logistics - Internal Network Penetration Test
+Prepared by: Jordan Avery, 14 November 2026
+
+Executive Summary
+Testing began from a workstation on the Bluepeak Logistics corporate network in Cedar Rapids.
+Dana Whitfield (IT Director, dana.whitfield@bluepeaklogistics.com, 319-555-0148) was the point of contact.
+
+Finding 1 - High: LLMNR poisoning
+Responder captured a hash for BLUEPEAK\ohaddad from 10.40.12.57. The password, Harvest2026!, cracked in 4 minutes.
+
+Finding 2 - Critical: Unpatched web server
+BPL-WEB01 (10.40.20.15) runs Apache 2.4.49, which is affected by CVE-2021-41773.
+
+Finding 3 - Medium: SMB signing disabled
+Affected hosts: BPL-DC01.corp.bluepeak.local (10.40.10.5), BPL-FS02 (10.40.10.8)
+
+Recommendation: enable SMB signing through Group Policy and disable LLMNR.

@@ -1,0 +1,19 @@
+apiVersion: v1
+kind: Secret
+metadata:
+  name: turbine-historian-creds
+  namespace: kestrelmoor-prod
+data:
+  username: aGlzdG9yaWFuX3N2Yw==
+  password: R3VzdCZHYWxlXzIyOTE=
+---
+kind: Ingress
+spec:
+  rules:
+  - host: scada-view.kestrelmoor.energy
+    http: paths
+  containers:
+  - image: registry.kestrelmoor.energy/windfarm/pitch-control:2.4.1
+    env:
+    - name: INFLUX_TOKEN
+      value: "pVx9Kd2Lm7Qs4Tw1Yz8Bn5Cf3Gh6Jk0Rr=="

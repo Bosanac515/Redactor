@@ -1,0 +1,14 @@
+<134>Nov 12 03:14:07 tvfw01 sshd[2211]: Failed password for invalid user oracle from 192.0.2.140 port 51122 ssh2
+Nov 12 03:14:09 tvfw01 sudo: iobi : TTY=pts/0 ; PWD=/home/iobi ; USER=root ; COMMAND=/bin/cat /etc/shadow
+iobi:$6$Vt9xQzLm$8uJxw1aBcDeFgHiJkLmNoPqRsTuVwXyZ0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMN:19500:0:99999:7:::
+4625 An account failed to log on. Account Name: pdalgaard Account Domain: TVOSS Workstation Name: TV-LT-0931 Source Network Address: 10.77.3.40
+{"level":"error","msg":"{\"user\":\"wstroud\",\"pwd\":\"Marble-Fox-2\",\"ip\":\"10.77.3.22\"}"}
+192.0.2.61 - pdalgaard [12/Nov/2026:03:15:01 +0000] "GET /export?token=tk_live_51Nc0QeL9sZ2&owner=p.dalgaard HTTP/1.1" 200 5120
+sqlmap: | 17 | Ignatius Obi | ignatius@tillermanvoss.com | $2y$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy |
+LDAP: CN=Wilhelmina Stroud,OU=Ledger Team,DC=tvoss,DC=lan  objectSid: S-1-5-21-3623811015-3361044348-30300820-1013
+rsync -av /srv/ledger backup@fe80::1ff:fe23:4567:890a:/mnt/tvoss-nas
+GPS of the site visit photo: 42.0308, -93.6319
+Mifare badge UID 04:A3:5F:1B:92:6C:80  serial TV-88213-K
+cisco arp: Internet 10.77.3.1  4  0050.5689.a1b2  ARPA
+license key XK4T9-PLM2Q-77RVD-B3WHZ
+docker login -u tvoss-ci -p dckr_pat_9aLx27hQ registry.tvoss.lan

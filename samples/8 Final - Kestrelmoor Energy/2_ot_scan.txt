@@ -1,0 +1,9 @@
+PORT    STATE SERVICE
+502/tcp open  modbus
+| modbus-discover: sid 0x1: Slave ID data: KME-RTU-07 fw 3.11
+44818/tcp open EtherNet/IP
+|   productName: 1756-L71/B LOGIX5571   serialNumber: 0x00a1b2c3   deviceIp: 172.19.60.12
+|   Station: HOLLIN RIDGE SUB 2  Contact: Osgood Penhaligon +44 1632 960114
+SNMP sysLocation: Hollin Ridge Substation, grid ref NY 512 337
+BACnet object: KME_HR_TURB_14
+Shodan: 203.0.113.158 org: Kestrelmoor Energy Ltd city: Penrith lat/long 54.6641, -2.7527

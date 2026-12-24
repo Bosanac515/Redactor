@@ -1,0 +1,22 @@
+IOC and contact list, defanged for the ticket
+
+hxxps://vpn[.]tillermanvoss[.]com/remote
+tillermanvoss[.]com
+portal(.)tillermanvoss(.)com
+intranet dot tillermanvoss dot com
+jasper.quill [at] tillermanvoss [dot] com
+jasper.quill(at)tillermanvoss.com
+192[.]0[.]2[.]88
+10.77.3[.]15
+10 . 77 . 3 . 16
+decimal form http://172819215/ and hex form http://0x0A4D030F/
+ＴＩＬＬＥＲＭＡＮ　ＶＯＳＳ in wide letters
+Till​erman V​oss with invisible characters
+Tіllеrmаn Vоss with Cyrillic letters
+T I L L E R M A N   V O S S
+password backwards is not a thing, but base64 is: anF1aWxsOlplcGh5ciZBbnZpbDM=
+twice: YW5GMWFXeHNPbHBsY0doNWNpWkJiblpwYkRNPQ==
+hex: 5a657068797226416e76696c33206a7175696c6c
+url: user%3Djquill%26pass%3DZephyr%26Anvil3
+html: jquill&#64;tillermanvoss&#46;com
+unicode: jquill\u0040tillermanvoss.com

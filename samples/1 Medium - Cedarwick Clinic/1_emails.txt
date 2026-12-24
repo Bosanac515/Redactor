@@ -1,0 +1,17 @@
+From: Rosalind Okafor <r.okafor@cedarwickclinic.org>
+To: Tomas Lindqvist <tomas@pinegatesecurity.com>
+Cc: Benedikt Aalto; helpdesk@cedarwickclinic.org
+Subject: RE: Scope for the external test
+
+Hi Tomas,
+
+Thanks for the call. The patient portal is https://mychart.cedarwickclinic.org/login and the VPN is on 203.0.113.44.
+Please don't test the lab system in Dubuque. Benedikt will be on site at 4410 Larkspur Avenue, Suite 200.
+My cell is (563) 555-0172 and the front desk is 563-555-0100 ext. 4417.
+
+Rosalind Okafor, RN
+Director of Clinical Systems
+Cedarwick Family Clinic
+
+> On 3 October 2026, Tomas Lindqvist wrote:
+> Could you create a test account? We'd like the username ptest01 and password Maple!Syrup77.

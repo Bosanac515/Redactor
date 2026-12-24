@@ -1,0 +1,13 @@
+POST /api/v1/appointments HTTP/1.1
+Host: mychart.cedarwickclinic.org
+Authorization: Basic cm9rYWZvcjpMYW50ZXJuIzQ0MDI=
+Cookie: PHPSESSID=9f1c77b2ae4d4c0d; remember=cm9rYWZvcg
+Content-Type: application/json
+
+{"patient": {"first_name": "Eleanor", "last_name": "Vasquez-Thorne", "dob": "1987-04-12", "ssn": "219-09-9999", "mrn": "CW-0048812",
+ "phone": "+1 563 555 0139", "email": "evthorne@example.net", "insurance_id": "XJH883401277"}, "note": "reschedule", "card": "4111 1111 1111 1111"}
+
+HTTP/1.1 500 Internal Server Error
+System.Data.SqlClient.SqlException: Incorrect syntax near 'Vasquez'.
+   Server=10.21.4.12;Database=CedarwickEHR;User Id=ehr_web;Password=wR4!tesTable;
+   at C:\inetpub\mychart\App_Code\Appointments.cs:line 212

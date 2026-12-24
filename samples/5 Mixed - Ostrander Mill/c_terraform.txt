@@ -1,0 +1,8 @@
+provider "azurerm" {
+  subscription_id = "1f0c9b62-7a44-4d3b-8a10-5be2f6c7d901"
+  client_secret   = "q7~8Zr.LmN0pQ2sTuVwXyZ1aB3cD4eF5gH6i"
+}
+resource "azurerm_storage_account" "ostranderbackups" {
+  location = "northcentralus"
+}
+output "sql" { value = "ostrander-sql.database.windows.net" }

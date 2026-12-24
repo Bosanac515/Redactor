@@ -1,0 +1,16 @@
+Nmap scan report for BPL-DC01.corp.bluepeak.local (10.40.10.5)
+MAC Address: 00:1A:2B:3C:4D:5E (Dell)
+PORT     STATE SERVICE
+88/tcp   open  kerberos-sec
+389/tcp  open  ldap
+445/tcp  open  microsoft-ds
+
+SMB   10.40.10.5    445   BPL-DC01   [+] BLUEPEAK\svc_backup:Backup#2025 (Pwn3d!)
+SMB   10.40.10.8    445   BPL-FS02   [*] signing:False
+
+Administrator:500:aad3b435b51404eeaad3b435b51404ee:8846f7eaee8fb117ad06bdd830b7586c:::
+omar.haddad:1105:aad3b435b51404eeaad3b435b51404ee:2b576acbe6bcfda7294d6bd18041b8fe:::
+
+\\BPL-FS02\Payroll$\2026\salaries.xlsx
+C:\Users\dwhitfield\Desktop\passwords.txt
+External address observed: 203.0.113.77

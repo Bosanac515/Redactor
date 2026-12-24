@@ -1,0 +1,21 @@
+Evidence, copied out of a narrow terminal
+
+The server TV-LEDGER-
+0042 answered with a banner. The administrator is Persephone
+Dalgaard-Whitlock, reachable at persephone.dalgaard@tiller
+manvoss.com. She said the backup key is Orchid-7
+7-Falcon and that the address 10.77.
+3.15 is reserved.
+
++----------------------+------------------+-----------------+
+| Name                 | Account          | Address         |
++----------------------+------------------+-----------------+
+| Ignatius Obi         | iobi             | 10.77.3.21      |
+| Wilhelmina Stroud    | wstroud          | 10.77.3.22      |
++----------------------+------------------+-----------------+
+
+password for iobi:
+Tundra!Violin6
+
+Hash of wstroud: 5f4dcc3b5aa765d6
+1d8327deb882cf99

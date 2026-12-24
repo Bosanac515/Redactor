@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Redactor</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob: 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' blob:; connect-src 'self'; worker-src blob:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css" integrity="sha256-w2T0mg/TA0yDOgvX8avyhxyfLGaOnymrusockPPW8Zw=">
+</head>
+<body class="empty">
+<header>
+  <h1>Redactor</h1>
+  <nav role="tablist">
+    <button role="tab" data-tab="start" aria-selected="true">1. Add</button>
+    <button role="tab" data-tab="review">2. Review</button>
+    <button role="tab" data-tab="copy">3. Safe copy</button>
+    <button role="tab" data-tab="restore">4. Restore</button>
+  </nav>
+  <span class="grow"></span>
+  <span class="badge">No cloud &middot; no uploads</span>
+  <button id="themes">Theme</button>
+  <button id="limits" hidden>Limits</button>
+  <button id="wipe">Start over</button>
+</header>
+<dialog id="themebox" aria-labelledby="themetitle">
+  <h2 id="themetitle">Theme</h2>
+  <div id="swatches"></div>
+  <details id="maker"><summary>Make your own</summary>
+    <div id="pickers"></div>
+    <p id="themewarn" role="status"></p>
+    <label class="top" for="themejson">Or paste a theme</label>
+    <textarea id="themejson" class="short" spellcheck="false" placeholder='{"dark": true, "colors": {...}}'></textarea>
+    <div class="row"><button class="small" id="themeuse">Use pasted theme</button><button class="small" id="themecopy">Show current as text</button></div>
+  </details>
+  <div class="row"><span class="grow"></span><button class="primary" id="themeclose">Done</button></div>
+</dialog>
+<dialog id="lockbox" aria-labelledby="locktitle">
+  <h2 id="locktitle">Locked</h2>
+  <p id="locktext"></p>
+  <input id="lockpass" type="password" placeholder="Passphrase" autocomplete="off" aria-label="Passphrase for saved clients">
+  <p id="lockerr" role="alert"></p>
+  <div class="row"><button class="primary" id="lockunlock">Unlock</button><button id="lockclose">Not now</button></div>
+</dialog>
+<dialog id="limitbox" aria-labelledby="limittitle">
+  <h2 id="limittitle">Limits</h2>
+  <p><small>How much of your computer Redactor may use. More memory and processor means more files at the same time.</small></p>
+  <label class="top" for="ram">Memory: <output id="ramout"></output></label>
+  <input id="ram" type="range" min="1" step="1"><small id="ramnow"></small>
+  <label class="top" for="cpu">Processor: <output id="cpuout"></output></label>
+  <input id="cpu" type="range" min="10" max="100" step="5"><small id="cpunow"></small>
+  <label class="top" for="gpu">Graphics card: <output id="gpuout"></output></label>
+  <input id="gpu" type="range" min="0" max="100" step="10"><small id="gpunow"></small>
+  <p id="limitnote" role="status"></p>
+  <div class="row"><span class="grow"></span><button class="primary" id="limitclose">Done</button></div>
+</dialog>
+<main>
+  <div id="msg" role="alert"></div>
+
+  <section id="start">
+    <p id="notice" role="status" hidden></p>
+    <div id="intro"><h2 class="hero">Strip client data before pasting into AI</h2>
+    <ol id="steps"><li><b>1</b>Drop your files</li><li><b>2</b>Check the guesses</li><li><b>3</b>Copy into your AI chat</li><li><b>4</b>Paste its answer back for the real names</li></ol></div>
+    <div class="start">
+      <div class="card">
+        <h2>Client <small>(optional)</small></h2>
+        <div id="unlocked" hidden><select id="saved" aria-label="Saved clients"></select></div>
+        <label class="top" for="client">Client name</label>
+        <input id="client" autocomplete="off" spellcheck="false" placeholder="Northwind Traders">
+        <label class="top" for="terms">Always hide</label>
+        <textarea id="terms" class="short" spellcheck="false" placeholder="northwindtraders.com&#10;Priya Raman&#10;NW-*"></textarea>
+        <small>One per line: domains, staff names, codenames, sites. <b>*</b> matches anything, so NW-* hides NW-DC01.</small>
+        <div id="saving" hidden>
+          <p><label class="tick"><input type="checkbox" id="keepfiles"> Keep the files with this client, encrypted</label></p>
+          <div class="row"><button id="save">Save client</button><button id="delete" hidden>Delete</button></div>
+        </div>
+        <details id="vaultbox"><summary>Save client and auto-lock</summary>
+          <div id="locked" hidden>
+            <small id="lockhint"></small>
+            <input id="pass" type="password" placeholder="Passphrase" autocomplete="off" aria-label="Passphrase for saved clients">
+            <input id="pass2" type="password" placeholder="Same passphrase again" autocomplete="off" aria-label="Repeat passphrase">
+            <div class="row"><button id="unlock">Unlock</button></div>
+          </div>
+        <p id="lockrow"><label class="tick"><input type="checkbox" id="autolock" aria-describedby="lockinfo"> Lock after 15 minutes without use</label><br>
+          <small id="lockinfo">Clears all files and placeholders. Saved clients stay, locked with the same passphrase. Anything not saved is gone, so save the client if you'll need to restore an answer later.</small></p>
+        <div id="whererow" hidden>
+          <small>Saved clients are kept, encrypted, in<br><code id="where"></code></small>
+          <div class="row"><button class="small" id="wherechange">Change folder</button><button class="small" id="whereshow">Open folder</button><button class="small" id="wherestandard" hidden>Use the standard place</button></div>
+        </div>
+        </details>
+      </div>
+      <div class="card">
+        <button class="drop" id="choose"><b>Drop files or a whole folder here</b><br>or click to choose. Ctrl+V pastes a screenshot.</button>
+        <input id="file" type="file" multiple hidden accept=".docx,.pdf,.txt,.md,.log,.csv,.json,.xml,.html,.htm,.nmap,.gnmap,.nessus,.yml,.yaml,.ini,.conf,.png,.jpg,.jpeg,.bmp,.webp,.gif,.tif,.tiff">
+        <input id="folder" type="file" webkitdirectory hidden>
+        <div class="row"><button id="choosefolder">Choose a folder</button></div>
+        <fieldset id="mode"><legend>What should happen to what it finds?</legend>
+          <label class="tick"><input type="radio" name="mode" value="ask" checked> Ask me about the guesses</label>
+          <label class="tick"><input type="radio" name="mode" value="hide"> Hide everything, don't ask</label>
+          <label class="tick"><input type="radio" name="mode" value="strict"> Hide everything, and anything unusual too</label>
+          <label class="tick"><input type="radio" name="mode" value="hand"> Don't check, I'll redact by hand</label></fieldset>
+        <label class="top" for="input">Or paste text or a screenshot</label>
+        <textarea id="input" spellcheck="false" autocomplete="off" placeholder="Report, tool output or notes. Ctrl+V also takes screenshots."></textarea>
+        <div class="row"><button class="primary" id="scan">Check this text</button><button id="sample">Try it with made-up data</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="review" hidden>
+    <div class="card" id="nothing">Add a file first, then pick it in the list on the right.</div>
+
+    <div id="textview" hidden>
+      <div class="head"><b class="title"></b><button class="small" id="pages" hidden>Redact its pages by hand</button><span class="grow"></span>
+        <label class="tick"><input type="checkbox" class="hand"> Redact by hand</label>
+        <label class="tick"><input type="checkbox" id="chips"> Preview placeholders</label>
+        <button class="small undo">Undo</button><button class="small redo">Redo</button></div>
+      <div class="cols">
+        <div class="card"><div class="keys"><mark>Hidden</mark><mark class="guess">Check it</mark><mark class="kept">Kept</mark><mark class="look">Unusual</mark></div><div id="doc" tabindex="0"></div></div>
+        <aside class="card">
+          <div id="progress" aria-live="polite"></div>
+          <div id="current"></div>
+          <div class="row">
+            <button class="primary" id="yes">Hide (Y)</button><button id="no">Keep (N)</button><span class="grow"></span>
+            <button id="prev" aria-label="Previous">&larr;</button><button id="next" aria-label="Next">&rarr;</button>
+          </div>
+          <div class="row"><button id="add">Hide selected (H)</button><button id="rest">Hide guesses in this file</button><button class="primary" id="restall">Hide guesses in every file</button></div>
+          <div class="row" id="lookrow"><label class="tick"><input type="checkbox" id="second"> <span>Show unusual terms still visible <span id="unusual"></span></span></label></div>
+          <div class="row" id="lookall" hidden><button id="hidelook">Hide all unusual</button></div>
+          <div class="row"><button class="primary wide" id="build">Make safe copy</button></div>
+          <small id="buildhint" hidden>Make safe copy appears once the guesses are answered.</small>
+          <div id="list"></div>
+        </aside>
+      </div>
+    </div>
+
+    <div id="picview" hidden>
+      <div class="head"><b class="title"></b>
+        <span class="tools" id="tools" role="group" aria-label="Tool">
+          <button data-tool="label" aria-pressed="true" title="L">Label</button><button data-tool="blur" title="B">Blur</button>
+          <button data-tool="black" title="K">Black box</button><button data-tool="show" title="S">Uncover</button></span>
+        <span class="grow"></span>
+        <label class="tick"><input type="checkbox" class="hand"> Redact by hand</label>
+        <select id="zoom" class="auto" aria-label="Zoom"><option value="0">Fit</option><option value="1">100%</option><option value="2">200%</option><option value="3">300%</option></select>
+        <button class="small undo">Undo</button><button class="small redo">Redo</button></div>
+      <div class="cols">
+        <div id="frame"><div id="stage"><img id="pic" alt="Picture being checked" draggable="false"></div></div>
+        <aside class="card">
+          <div id="picstate" aria-live="polite"></div>
+          <p><small>Pick a tool, then <b>click</b> a word or box, or <b>drag</b> over anything: logos, faces, whole areas. Clicking a box again uncovers it.</small></p>
+          <div id="boxinfo"></div>
+          <label class="top" for="style">Style for all boxes</label>
+          <select id="style"><option value="label">Labels (AI can follow them)</option><option value="blur">Blur</option><option value="black">Black boxes</option></select>
+          <p><small>All three erase what is underneath. The blur is painted on, so it can't be reversed.</small></p>
+          <div class="row"><button class="primary" id="makepic">Make safe copy</button><button id="clearall">Uncover all</button></div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="copy" hidden>
+    <div class="card" id="nosafe">No safe copy yet. Pick a file on the right, review it, then choose Make safe copy.</div>
+    <div class="card" id="safetext" hidden>
+      <div class="head"><b class="title"></b><span class="grow"></span><small id="copied" aria-live="polite"></small>
+        <button id="backreview">&larr; Edit redactions</button><button class="primary" id="docopy">Copy for AI chat</button><button id="savetext">Save as text file</button></div>
+      <p>Skim this once. If anything still points to the client, go back, select it and hide it.</p>
+      <div id="safe" tabindex="0" aria-label="Safe text"></div>
+    </div>
+    <div class="card" id="safepicture" hidden>
+      <div class="head"><b class="title"></b><span class="grow"></span><small id="piccopied" aria-live="polite"></small>
+        <button class="primary" id="copypic">Copy picture</button><button id="savepic">Save picture</button><button id="savepdf" hidden>Save all pages as PDF</button></div>
+      <p>Look it over before you share it.</p>
+      <img id="safe-pic" alt="Safe picture">
+    </div>
+  </section>
+
+  <section id="restore" hidden>
+    <div class="card">
+      <label class="top" for="reply">Paste the AI's answer</label>
+      <textarea id="reply" spellcheck="false" autocomplete="off"></textarea>
+      <div class="row"><button class="primary" id="dorestore">Put real values back</button></div>
+      <label class="top" for="real">Result <small>(contains client data, so don't paste it back into a chat)</small></label>
+      <textarea id="real" readonly spellcheck="false"></textarea>
+      <div class="row"><button class="primary" id="copyreal" disabled>Copy result</button><small id="realcopied" aria-live="polite"></small></div>
+      <details class="row"><summary>Token map file, for continuing later or on another computer</summary>
+        <div class="row"><input id="mappass" type="password" placeholder="Passphrase, 12+ characters" autocomplete="off" aria-label="Token map passphrase">
+        <button id="mapsave">Save to file</button><button id="mapload">Load from file</button><input id="mapfile" type="file" hidden></div>
+      </details>
+    </div>
+  </section>
+</main>
+
+<aside id="side" aria-label="Files">
+  <div id="queue">
+    <h2>Files</h2>
+    <div id="overall" class="bar" hidden><i></i></div>
+    <small id="eta" aria-live="polite">Nothing added yet.</small>
+    <div id="stat" hidden><b id="stattime"></b><small id="statline"></small><button class="small" id="share">Share this</button></div>
+  </div>
+  <div id="finish" hidden>
+    <div class="row"><button class="primary" id="finishall">Hide everything, don't ask</button><small id="finishhint"></small></div>
+    <div class="row"><button id="copyall">Copy all text</button><button id="saveall">Save all</button></div>
+  </div>
+  <div id="files"></div>
+</aside>
+
+<script src="backend.js" integrity="sha256-UZCpXcif803fETSOoBDLxnSxlJWeCOsC3RLrKp6pWfs="></script>
+<script src="app.js" integrity="sha256-m2+hvT22LP2tfoyxjfM8124oUrV+oC2HUMb8VvHQZz0="></script>
+</body>
+</html>

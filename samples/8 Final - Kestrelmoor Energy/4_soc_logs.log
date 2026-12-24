@@ -1,0 +1,6 @@
+CEF:0|Fortinet|Fortigate|v7.2|traffic|src=172.19.12.44 suser=KESTRELMOOR\\fpemberley shost=KME-ENG-LT09 dst=198.51.100.201 request=https://files.hollinridge-turbines.example/Q3-outage-plan.xlsx
+Zeek conn: 1763000112.114 CxQ2 2001:db8:44:1::9 51514 2001:db8:44:7::20 502 tcp
+postfix/smtp[8812]: to=<f.pemberley@kestrelmoor.energy>, relay=mx1.kestrelmoor.energy[198.51.100.25]:25, status=sent
+vpn: user "fpemberley" assigned 172.19.200.18 from Carlisle, GB device "Freya's iPhone"
+EDR: KME-ENG-LT09 blocked C:\Users\fpemberley\Downloads\mimikatz.exe sha256=2b9a1f3c5b7d2e4f60718293a4b5c6d7e8f901234567890abcdef0123456789a
+badge: Freya Pemberley entered Gate 3, Hollin Ridge with card 118-40921

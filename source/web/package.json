@@ -1,0 +1,11 @@
+{
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "pyodide": "314.0.8",
+    "onnxruntime-web": "1.31.1",
+    "@noble/hashes": "2.5.1",
+    "@noble/ciphers": "2.5.0"
+  },
+  "devDependencies": { "esbuild": "0.28.2" }
+}

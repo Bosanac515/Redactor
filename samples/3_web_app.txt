@@ -1,0 +1,12 @@
+POST /api/v2/shipments?apikey=bp_live_9f8a7b6c5d4e3f2a HTTP/1.1
+Host: portal.bluepeaklogistics.com
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJkd2hpdGZpZWxkIiwicm9sZSI6ImFkbWluIn0.4Xr9mQ2pLk8vTn3wYb6cZd1aEf5gHj7sUi0oPq2rWxM
+Cookie: SESSIONID=8c1f2a9d4b7e6035; theme=dark
+X-Forwarded-For: 198.51.100.23
+
+{"username": "dana.whitfield", "password": "Welcome2026#", "account": "449012873"}
+
+Config found at /backup/.env:
+DATABASE_URL=postgres://bp_app:Qm7vRt2xLp9z@db1.corp.bluepeak.local:5432/shipments
+AWS_ACCESS_KEY_ID=AKIAIOSFODNN7EXAMPLE
+Proxy-Authorization: Basic ZHdoaXRmaWVsZDpXZWxjb21lMjAyNiM=

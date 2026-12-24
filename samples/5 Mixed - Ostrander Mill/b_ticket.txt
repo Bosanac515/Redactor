@@ -1,0 +1,5 @@
+Ticket OM-4471: printer on the second floor asks for a password
+Reported by Gareth Willis (gwillis), reachable on +1 (641) 555-0119
+Site: Ostrander Mill, 2207 County Road 14, Grinnell, IA 50112
+The vendor, Halvorsen Controls, logs in as hc-support with Winter25! from 198.51.100.23.
+Please tell Gareth when it's done. The backup runs at night.

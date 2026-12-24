@@ -1,0 +1,7 @@
+Received: from mx2.quillmereyachts.com (203.0.113.201) by mail.example.net with ESMTPS id 4XyZ9k2Qb7z3
+Return-Path: <payroll@quillmereyachts.com>
+X-Originating-IP: [192.0.2.77]
+Subject: Invoice QY-2026-00418
+Dear Mr. Sorrentino,
+please pay $4,310.00 to account 000123456789, routing 011000015.
+Kind regards, Oksana Bilyk

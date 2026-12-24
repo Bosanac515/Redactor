@@ -1,0 +1,4 @@
+INSERT INTO `customers` (`id`,`full_name`,`email`,`pw_hash`,`city`) VALUES
+(1,'Henrietta Osei','hosei@example.org','5e884898da28047151d0e56f8dc6292773603d0d6aabbdd62a11ef721d1542d8','Gloucester'),
+(2,'Tobias Lindgren','tobias77@example.org','6cf615d5bcaac778352a8f1f3360d23f02f34ec182e259897fd6ce485d7870d4','Salem');
+GRANT ALL ON *.* TO 'qmy_app'@'192.0.2.40' IDENTIFIED BY 'Bilge&Keel_07';

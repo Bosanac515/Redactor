@@ -1,0 +1,7 @@
+yo quick notes from today
+talked to dana and omar, they said the BluePeak portal (portal[.]bluepeaklogistics[.]com) gets a new cert friday
+the creds are ohaddad / Tr@ilerPark99 on 10.40.12.57
+ran nmap and bloodhound, nothing weird on the SQL side yet
+new hire Kwame Boateng still has the default pw (Bluepeak123)
+badge 004417, SSN 536-90-4399, asset tag BPL-LT-2291
+the only freight company with a warehouse next to the Cedar Rapids airport

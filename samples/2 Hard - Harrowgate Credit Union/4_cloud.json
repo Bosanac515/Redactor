@@ -1,0 +1,14 @@
+{
+  "Version": "2012-10-17",
+  "Account": "448120937615",
+  "Roles": [{"RoleName": "hgcu-prod-loan-api", "Arn": "arn:aws:iam::448120937615:role/hgcu-prod-loan-api"}],
+  "Buckets": ["harrowgate-member-statements", "hgcu-backups-prod"],
+  "DB": "hgcu-loans.c9akciq32.us-east-2.rds.amazonaws.com",
+  "AccessKeyId": "AKIAQXT5HGCU7EXAMPLE",
+  "SecretAccessKey": "wJalrXUtnFEMI/K7MDENG/bPxRfiCYHGCUEXAMPLE",
+  "github": "https://github.com/harrowgatecu/loan-origination/blob/main/deploy.yml",
+  "slack_webhook": "https://hooks.slack.com/services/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",
+  "azure_tenant": "7c2e41d9-08b3-4f6a-9d15-3ab7f0c2e884",
+  "connection": "DefaultEndpointsProtocol=https;AccountName=hgcustatements;AccountKey=q83vEjRWeJCrze8SNFZ4kKvN7xI0VniQq83vEjRWeJCrze8SNFZ4kKvN7xI0VniQq83vEjRWeA==;EndpointSuffix=core.windows.net",
+  "mongo": "mongodb+srv://loanapp:p%40yday-Fri@cluster0.x7hgc.mongodb.net/admin"
+}

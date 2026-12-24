@@ -1,0 +1,9 @@
+BEGIN:VCARD
+FN:Freya Pemberley
+ORG:Kestrelmoor Energy;Engineering
+TEL;TYPE=CELL:+44 7700 900461
+EMAIL:f.pemberley@kestrelmoor.energy
+ADR:;;Unit 4, Eamont Wharf;Penrith;;CA11 9BN;UK
+BDAY:1988-02-29
+NOTE:prefers calls after lunch. Sister of Imelda at National Grid.
+END:VCARD

@@ -1,0 +1,9 @@
+set deviceconfig system hostname TUSD-PA-3220
+set deviceconfig system ip-address 10.132.0.1
+set network ike gateway to-County-Library peer-address ip 203.0.113.77
+set network ike gateway to-County-Library authentication pre-shared-key key -AQ==x7Kd93LsPq0aZmNvYtRr2WbC
+set address Gym-Scoreboard ip-netmask 10.132.44.7/32
+set rulebase security rules "Allow Standish laptop" action allow
+set mgt-config users rkowalski phash $5$kqjvwxyz$Yb1sT4uRz1Nw8Jm3Pc6Ga5Fd0Vi2Eo9SqLk7
+netsh wlan show profile name="Tamsworth-Staff" key=clear
+    Key Content            : GoMustangs!77

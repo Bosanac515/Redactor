@@ -1,0 +1,4 @@
+Student ID	Last	First	Grade	Guardian	Guardian phone	Bus
+0098117	Yellowhorse	Delphine	7	Raymond Yellowhorse	555-0143	12
+0098145	O'Shaughnessy	Finnian	7	Maeve O'Shaughnessy	(307) 555-0118	4
+0098202	Nguyen	Bao-Tran	8	Linh Nguyen	307.555.0175	12
