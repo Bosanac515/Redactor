@@ -59,7 +59,7 @@ function say(text, ok, action) {
   $("msg").textContent = text;
   $("msg").className = ok ? "ok" : "";
   if (action) { const b = el("button", action[0]); b.onclick = action[1]; $("msg").append(b); }
-  if (text) document.querySelector("main").scrollTo(0, 0);
+  if (text) for (const e of [document.documentElement, document.querySelector("main")]) e.scrollTo(0, 0);
 }
 // textContent only: pasted reports often contain live HTML payloads.
 function el(tag, text, cls) {

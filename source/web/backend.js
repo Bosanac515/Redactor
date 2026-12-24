@@ -7,7 +7,7 @@ globalThis.webBackend = (() => {
   if (window.opener) window.opener = null;
   const jobs = new Map();
   let worker, count = 0, failed = false;
-  const note = (text, bad) => { if (failed) return; failed = !!bad; const n = document.getElementById("notice"); n.hidden = false; n.textContent = text; n.className = bad ? "bad" : ""; };
+  const note = (text, bad) => { if (failed) return; failed = !!bad; const n = document.getElementById("notice"); n.hidden = false; if (n.textContent !== text) n.textContent = text; n.className = bad ? "bad" : ""; };
 
   async function get([name, size, sum], got) {
     const url = `assets/${name}.gz?${sum.slice(0, 12)}`, kept = await caches.open("redactor").catch(() => null);
@@ -27,6 +27,7 @@ globalThis.webBackend = (() => {
   const ready = (async () => {
     const total = ASSETS.reduce((sum, a) => sum + a[1], 0);
     let done = 0;
+    note("Getting ready…");  // now, so the page doesn't jump down when the first file arrives
     const got = n => { done += n; note(`Getting ready: ${Math.round(100 * done / total)}% of ${Math.round(total / 1e6)} MB. You can already add files.`); };
     const load = demo => ASSETS.filter(a => a[0].startsWith("demo_") === demo).map(async a => [a[0], await get(a, got)]);
     // made-up files for the sample button. They come along now, because nothing can be loaded later.

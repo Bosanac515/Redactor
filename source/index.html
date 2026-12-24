@@ -126,8 +126,11 @@ mark.look { border-bottom:0; text-decoration:underline wavy; text-underline-offs
 .keys mark { cursor:default; font-size:12.5px; }
 .badge { font-size:11.5px; padding:3px 9px; border:1px solid var(--line); border-radius:99px; color:var(--mute); }
 .hero { font-size:24px; margin:4px 0 12px; }
-body.empty { grid-template-columns:minmax(0,1fr); }
+/* the page itself scrolls here, not main: a browser left that inner scroll area half painted until it was scrolled */
+body.empty { grid-template-columns:minmax(0,1fr); height:auto; min-height:100%; }
+body.empty main { overflow:visible; }
 body.empty header { grid-column:1; }
+@media (min-width:761px) { body.empty header { position:sticky; top:0; z-index:1; } }
 body.empty #side { display:none; }
 body.empty #start { max-width:1000px; margin:0 auto; }
 #vaultbox { margin-top:14px; border-top:1px solid var(--line); padding-top:10px; }
@@ -414,7 +417,7 @@ function say(text, ok, action) {
   $("msg").textContent = text;
   $("msg").className = ok ? "ok" : "";
   if (action) { const b = el("button", action[0]); b.onclick = action[1]; $("msg").append(b); }
-  if (text) document.querySelector("main").scrollTo(0, 0);
+  if (text) for (const e of [document.documentElement, document.querySelector("main")]) e.scrollTo(0, 0);
 }
 // textContent only: pasted reports often contain live HTML payloads.
 function el(tag, text, cls) {
